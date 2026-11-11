@@ -1,0 +1,31 @@
+
+@startuml
+title UC5 - Diagramme de classes
+
+class PrescriptionController {
+  +verifierOrdonnance(id)
+  +confirmerDelivrance(id)
+}
+
+class PrescriptionService {
+  +verifierOrdonnance(id)
+  +delivr erMedicament(id)
+}
+
+class PrescriptionRepository {
+  +trouverPrescription(id)
+  +mettreAJourPrescription(prescription)
+}
+
+class Prescription {
+  +id: String
+  +dateExpiration: Date
+  +delivrancesRestantes: Integer
+  +authentique: Boolean
+}
+
+PrescriptionController --> PrescriptionService
+PrescriptionService --> PrescriptionRepository
+PrescriptionRepository --> Prescription
+
+@enduml
