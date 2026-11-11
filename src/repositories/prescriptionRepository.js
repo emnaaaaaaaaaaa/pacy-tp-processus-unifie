@@ -23,3 +23,17 @@ const prescriptions = [
 export function trouverPrescription(id) {
   return prescriptions.find(p => p.id === id);
 }
+
+
+export function mettreAJourPrescription(id, nouvellesDonnees) {
+  const prescription = prescriptions.find(p => p.id === id);
+
+  if (!prescription) {
+    return null;
+  }
+
+  Object.assign(prescription, nouvellesDonnees);
+
+  return prescription;
+}
+

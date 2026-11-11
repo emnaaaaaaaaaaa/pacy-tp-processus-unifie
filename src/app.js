@@ -1,14 +1,24 @@
 
 import Fastify from "fastify";
-import { verifierPrescriptionController } from "./controllers/prescriptionController.js";
+
+import {
+  verifierPrescriptionController,
+  delivrerPrescriptionController
+} from "./controllers/prescriptionController.js";
 
 export function construireApp() {
   const app = Fastify();
 
-  // Route de vérification d'une ordonnance
+  // 1. Route pour vérifier une ordonnance
   app.get(
     "/prescriptions/:id/verify",
     verifierPrescriptionController
+  );
+
+  // 2. Route pour confirmer la délivrance d'un médicament
+  app.post(
+    "/prescriptions/:id/deliver",
+    delivrerPrescriptionController
   );
 
   return app;
