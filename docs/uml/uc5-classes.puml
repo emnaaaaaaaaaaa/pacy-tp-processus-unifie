@@ -9,7 +9,7 @@ class PrescriptionController {
 
 class PrescriptionService {
   +verifierOrdonnance(id)
-  +delivr erMedicament(id)
+  +delivrerMedicament(id)
 }
 
 class PrescriptionRepository {
