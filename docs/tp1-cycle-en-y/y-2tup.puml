@@ -1,0 +1,40 @@
+@startuml y-2tup
+title Pacy - Cycle en Y (2TUP)\nLes deux branches fusionnent sur la route UC5 de bout en bout
+
+skinparam defaultTextAlignment center
+skinparam rectangleRoundCorner 12
+skinparam ArrowColor #555555
+
+rectangle "Branche fonctionnelle" as BF #F3F6FF {
+  rectangle "**Capture des besoins fonctionnels**\nVision, acteurs, UC1 a UC6\nPriorisation, EF1 a EF7\ndocs/uml/use-cases.puml\n<size:10>milestone Inception - v0.1-inception</size>" as CBF
+  rectangle "**Analyse**\nFiche UC5 (scenario nominal\net alternatifs)\nModele du domaine : Prescription" as ANA
+}
+
+rectangle "Branche technique" as BT #FFF6EC {
+  rectangle "**Capture des besoins techniques**\nET1 a ET7 : securite, performance,\nplateforme, integration Cardano / Aiken" as CBT
+  rectangle "**Conception generique**\nArchitecture en couches\ncontroller / service / repository\nCI GitHub Actions (.github/workflows/ci.yml)" as CG
+}
+
+rectangle "**Conception preliminaire = FUSION**\nScenario UC5 + architecture en couches\nRoute UC5 de bout en bout (PR #7)\n<size:10>tag v0.1-elaboration</size>" as FUS #E6F4EA
+
+rectangle "**Conception detaillee**\ndocs/uml/uc5-classes.puml\ndocs/uml/uc5-sequence.puml" as CD
+rectangle "**Codage**\nsrc/controllers, src/services, src/repositories\nune branche par UC (feature/uc1 ... uc6)" as COD
+rectangle "**Tests**\ntests/prescriptionService.test.js (unitaires)\ntests/delivrance.integration.test.js (integration)\n<size:10>milestone Construction - v0.1-construction</size>" as TST
+rectangle "**Recette**\nRevue croisee par une autre equipe\nDeploiement Vercel + Railway\n<size:10>milestone Transition - v1.0-transition</size>" as REC
+
+CBF -down-> ANA
+CBT -down-> CG
+ANA -down-> FUS
+CG -down-> FUS
+FUS -down-> CD
+CD -down-> COD
+COD -down-> TST
+TST -down-> REC
+
+note right of FUS
+  Point de fusion des deux branches :
+  le scenario fonctionnel de UC5 est
+  implemente sur l'architecture de base.
+end note
+
+@enduml
