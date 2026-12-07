@@ -1,0 +1,39 @@
+
+@startuml
+left to right direction
+
+skinparam packageStyle rectangle
+
+actor Patient
+actor "Médecin" as Medecin
+actor Pharmacien
+
+rectangle "Système Pacy" {
+  usecase "UC1 - S'inscrire et vérifier\nle statut professionnel" as UC1
+  usecase "UC2 - S'authentifier" as UC2
+  usecase "UC3 - Identifier le patient\npar QR code dynamique" as UC3
+  usecase "UC4 - Créer une ordonnance\nnumérique" as UC4
+  usecase "UC5 - Vérifier et délivrer\nun médicament" as UC5
+  usecase "UC6 - Consulter les ordonnances\net l'historique" as UC6
+}
+
+Patient -- UC1
+Patient -- UC2
+Patient -- UC6
+
+Medecin -- UC1
+Medecin -- UC2
+Medecin -- UC3
+Medecin -- UC4
+Medecin -- UC6
+
+Pharmacien -- UC1
+Pharmacien -- UC2
+Pharmacien -- UC3
+Pharmacien -- UC5
+Pharmacien -- UC6
+
+UC4 ..> UC3 : <<include>>
+UC5 ..> UC3 : <<include>>
+
+@enduml
