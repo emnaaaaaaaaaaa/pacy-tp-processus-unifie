@@ -8,7 +8,8 @@ test("UC5 - Une ordonnance valide est autorisable", async () => {
 
   const response = await app.inject({
     method: "GET",
-    url: "/prescriptions/123/verify"
+    url: "/prescriptions/123/verify",
+    headers: { "x-role": "pharmacien" }
   });
 
   assert.equal(response.statusCode, 200);
@@ -26,7 +27,8 @@ test("UC5 - Une ordonnance expirée est refusée", async () => {
 
   const response = await app.inject({
     method: "GET",
-    url: "/prescriptions/124/verify"
+    url: "/prescriptions/124/verify",
+    headers: { "x-role": "pharmacien" }
   });
 
   assert.equal(response.statusCode, 400);
@@ -40,7 +42,8 @@ test("UC5 - Une ordonnance épuisée est refusée", async () => {
 
   const response = await app.inject({
     method: "GET",
-    url: "/prescriptions/125/verify"
+    url: "/prescriptions/125/verify",
+    headers: { "x-role": "pharmacien" }
   });
 
   assert.equal(response.statusCode, 400);

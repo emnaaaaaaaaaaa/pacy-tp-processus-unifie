@@ -1,13 +1,16 @@
 
 import Fastify from "fastify";
 import { verifierPrescriptionController } from "./controllers/prescriptionController.js";
+import { autoriserRoles } from "./middlewares/verifierRole.js";
 
 export function construireApp() {
   const app = Fastify();
 
   // Route de vérification d'une ordonnance
+  // Réservée aux pharmaciens et aux médecins (US2.2)
   app.get(
     "/prescriptions/:id/verify",
+    { preHandler: autoriserRoles(["pharmacien", "medecin"]) },
     verifierPrescriptionController
   );
 
