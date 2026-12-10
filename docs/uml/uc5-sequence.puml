@@ -1,0 +1,36 @@
+
+@startuml
+title UC5 - Vérification et délivrance d'un médicament
+
+actor Pharmacien
+participant "PrescriptionController" as Controller
+participant "PrescriptionService" as Service
+participant "PrescriptionRepository" as Repository
+database "Base de données" as DB
+
+Pharmacien -> Controller : Demander vérification(id)
+Controller -> Service : verifierOrdonnance(id)
+Service -> Repository : trouverPrescription(id)
+Repository -> DB : Rechercher ordonnance
+DB --> Repository : Ordonnance
+Repository --> Service : Ordonnance
+
+alt Ordonnance valide et délivrances restantes > 0
+    Service --> Controller : autorisee = true
+    Controller --> Pharmacien : Vérification réussie
+
+    Pharmacien -> Controller : Confirmer délivrance(id)
+    Controller -> Service : delivrerMedicament(id)
+    Service -> Repository : mettreAJourPrescription(id)
+    Repository -> DB : Enregistrer la délivrance
+    DB --> Repository : Confirmation
+    Repository --> Service : Mise à jour réussie
+    Service --> Controller : Délivrance confirmée
+    Controller --> Pharmacien : Succès
+
+else Ordonnance invalide, expirée ou épuisée
+    Service --> Controller : autorisee = false
+    Controller --> Pharmacien : Délivrance refusée
+end
+
+@enduml
